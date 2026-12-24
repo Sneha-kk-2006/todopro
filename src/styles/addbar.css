@@ -1,0 +1,454 @@
+/* ==========================================================================
+   Add-task bar
+   ========================================================================== */
+
+.add-area {
+  position: relative;
+  z-index: 45;
+  margin-top: 36px;
+}
+
+.add-bar {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) 1px 270px 1px auto;
+  align-items: center;
+  column-gap: 18px;
+  min-height: 88px;
+  padding: 0 18px 0 28px;
+  background: #fff;
+  border: 1.5px solid #ddd6f3;
+  border-radius: 24px;
+  box-shadow:
+    0 12px 30px -18px rgba(62, 44, 150, 0.22),
+    0 2px 6px rgba(62, 44, 150, 0.03);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.add-bar:focus-within {
+  border-color: #b8a9f4;
+  box-shadow:
+    0 14px 34px -18px rgba(78, 56, 196, 0.32),
+    0 0 0 4px rgba(104, 82, 232, 0.07);
+}
+
+.add-bar.has-error {
+  border-color: #eea3ae;
+}
+
+.add-bar.shake {
+  animation: shake 0.4s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.add-check {
+  justify-self: center;
+  width: 30px;
+  height: 30px;
+  border: 2px solid #a09cb9;
+  border-radius: 50%;
+}
+
+.add-input {
+  width: 100%;
+  min-width: 0;
+  height: 86px;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: #27233c;
+  font-size: 20px;
+  font-weight: 550;
+  letter-spacing: -0.2px;
+}
+
+.add-input::placeholder {
+  color: #8e8aa5;
+  opacity: 1;
+  font-weight: 500;
+}
+
+.add-divider {
+  display: block;
+  width: 1px;
+  height: 46px;
+  background: #ebe7f6;
+}
+
+.reminder-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  min-height: 86px;
+}
+
+.reminder-trigger {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  height: 62px;
+  padding: 0 12px;
+  border-radius: 16px;
+  text-align: left;
+  transition: background 0.18s ease;
+}
+
+.reminder-trigger:hover,
+.reminder-trigger.open {
+  background: #f8f6ff;
+}
+
+.reminder-trigger-icon {
+  flex: none;
+  color: #48445f;
+}
+
+.reminder-trigger.has-reminder .reminder-trigger-icon {
+  color: #5a44de;
+}
+
+.reminder-trigger.has-reminder .reminder-trigger-title {
+  color: #3f31ad;
+}
+
+.reminder-trigger-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.reminder-trigger-title {
+  overflow: hidden;
+  color: #2d2942;
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: -0.2px;
+  line-height: 1.25;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.reminder-trigger-sub {
+  overflow: hidden;
+  color: #8c88a1;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.3;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.reminder-chevron {
+  flex: none;
+  color: #8e8aa3;
+  transition: transform 0.18s ease;
+}
+
+.reminder-trigger.open .reminder-chevron {
+  transform: rotate(180deg);
+}
+
+.add-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 54px;
+  min-width: 128px;
+  padding: 0 24px 0 20px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #715cf1 0%, #5741df 58%, #4f39d4 100%);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.1px;
+  box-shadow:
+    0 12px 22px -10px rgba(82, 61, 216, 0.58),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+}
+
+.add-button:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+  box-shadow:
+    0 16px 26px -10px rgba(82, 61, 216, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.add-button:active {
+  transform: translateY(0) scale(0.985);
+}
+
+.add-error {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 8px 0 0 10px;
+  color: #cf3e53;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   Reminder popover
+   -------------------------------------------------------------------------- */
+
+.reminder-popover {
+  position: absolute;
+  top: calc(100% - 8px);
+  right: -6px;
+  z-index: 80;
+  width: 372px;
+  padding: 16px 12px 14px;
+  background: #fff;
+  border: 1px solid #ece8f8;
+  border-radius: 22px;
+  box-shadow:
+    0 30px 65px -22px rgba(45, 30, 115, 0.34),
+    0 10px 24px -12px rgba(45, 30, 115, 0.14);
+  transform-origin: top right;
+  animation: popIn 0.16s ease both;
+}
+
+.popover-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 12px 10px;
+  color: #27233c;
+  font-size: 18px;
+  font-weight: 750;
+  letter-spacing: -0.2px;
+}
+
+.popover-heading svg {
+  color: #3f3a59;
+}
+
+.popover-options {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.reminder-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 12px;
+  border-radius: 13px;
+  color: #2e2a45;
+  font-size: 16px;
+  font-weight: 550;
+  letter-spacing: -0.1px;
+  text-align: left;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.reminder-option > svg:first-child {
+  flex: none;
+  color: #57526f;
+}
+
+.reminder-option:hover {
+  background: #f6f3ff;
+}
+
+.reminder-option.selected {
+  background: #ece7ff;
+  color: #4734ba;
+  font-weight: 650;
+}
+
+.reminder-option.selected > svg:first-child {
+  color: #5741dc;
+}
+
+.option-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.option-check {
+  flex: none;
+  margin-left: 2px;
+  color: #5741dc;
+}
+
+.option-badge.warn {
+  flex: none;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #fff1dc;
+  color: #a6601a;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.option-caret {
+  flex: none;
+  color: #8f8ba4;
+  transition: transform 0.18s ease;
+}
+
+.option-caret.rotated {
+  transform: rotate(180deg);
+}
+
+.custom-panel {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 6px 6px 8px;
+  padding: 12px;
+  background: #faf8ff;
+  border: 1px solid #eeeaf9;
+  border-radius: 15px;
+}
+
+.custom-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.custom-field span {
+  color: #7d7895;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.custom-field input {
+  width: 100%;
+  min-width: 0;
+  height: 40px;
+  padding: 0 8px;
+  border: 1px solid #ddd6f2;
+  border-radius: 10px;
+  outline: none;
+  background: #fff;
+  color: #2e2a45;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.custom-field input:focus {
+  border-color: #9c8cf2;
+  box-shadow: 0 0 0 3px rgba(108, 86, 234, 0.12);
+}
+
+.custom-hint {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 0;
+  padding: 8px 9px;
+  border-radius: 10px;
+  background: #fff4e2;
+  color: #986022;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.custom-hint svg {
+  flex: none;
+  margin-top: 1px;
+}
+
+.custom-error {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: #cb3e52;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.custom-apply {
+  grid-column: 1 / -1;
+  height: 42px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #6d58ee, #5640da);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: 0 8px 16px -8px rgba(82, 61, 216, 0.55);
+  transition: filter 0.15s ease, transform 0.15s ease;
+}
+
+.custom-apply:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.popover-divider {
+  height: 1px;
+  margin: 10px 6px 12px;
+  background: #ede9f7;
+}
+
+.notify-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 2px 10px 4px;
+}
+
+.notify-copy {
+  min-width: 0;
+  padding-top: 1px;
+}
+
+.notify-title {
+  color: #2b2740;
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: -0.1px;
+  line-height: 1.35;
+}
+
+.notify-sub {
+  margin-top: 2px;
+  color: #8b87a0;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.notify-note {
+  margin: 7px 0 0;
+  padding: 7px 9px;
+  border-radius: 9px;
+  font-size: 12.5px;
+  font-weight: 550;
+  line-height: 1.45;
+}
+
+.notify-note.ok {
+  background: #e8f8f1;
+  color: #18765a;
+}
+
+.notify-note.warn {
+  background: #fff4e3;
+  color: #94601d;
+}
+
+.notify-note.error {
+  background: #ffedf0;
+  color: #b53a4c;
+}
